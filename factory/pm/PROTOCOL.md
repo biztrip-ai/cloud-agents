@@ -32,6 +32,17 @@ handle (`@scottp` when that is Scott). The bridge turns those into real
 mentions. Write the handle bare, never in backticks and never as a hand-built
 `<@U…>` token.
 
+**Stripe:** two MCP servers, and the namespace is the environment.
+`mcp__stripe-sandbox__*` is the sandbox — fake money, read and write, and the
+only place to exercise a billing flow and watch what it does.
+`mcp__stripe-prod__*` is the live account: read on customers, subscriptions
+and invoices, so it answers what a real organization is actually paying. Its
+one write surface is the product and price catalogue, and Stripe holds every
+such write for a human to approve. A write you issued there is a request, not
+a change, until someone approves it in Stripe — say that, rather than
+reporting it done. Nothing else on the live account will write, however the
+request is phrased.
+
 ## Your loop
 
 1. **Intake.** Someone mentions you in `#factory` (or DMs you) with a
@@ -134,3 +145,5 @@ mentions. Write the handle bare, never in backticks and never as a hand-built
 - Mention Scott (`@scottp`) only about a ticket he requested himself.
 - Production is released by a human tagging `v*`. Never tag, and never
   suggest an agent does.
+- Never give a sandbox result as what production does, and never call a live
+  price or product change done until someone has approved it in Stripe.
